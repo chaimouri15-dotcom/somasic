@@ -1,0 +1,14 @@
+# Variables d'environnement
+.env
+backend/.env
+
+# Dépendances
+node_modules/
+backend/node_modules/
+
+# Données locales générées
+backend/data/*.json
+
+# Fichiers système
+.DS_Store
+Thumbs.db

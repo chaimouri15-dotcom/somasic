@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOMASIC — Back-office</title>
+<style>
+  :root { --bg:#0A5F7A; --accent:#D9A84E; --ok:#0D7A55; --err:#b33; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; margin:0; background:#f4f6f8; color:#1a1a1a; }
+  header { background:var(--bg); color:#fff; padding:16px 24px; display:flex; justify-content:space-between; align-items:center; }
+  header h1 { margin:0; font-size:1.2rem; }
+  main { max-width:1100px; margin:24px auto; padding:0 16px; }
+  .card { background:#fff; border-radius:12px; padding:20px; box-shadow:0 2px 8px rgba(0,0,0,.06); margin-bottom:20px; }
+  input, button, select { font: inherit; padding:10px 14px; border-radius:8px; border:1px solid #ccc; }
+  button { background:var(--bg); color:#fff; border:none; cursor:pointer; }
+  button:hover { opacity:.9; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; }
+  th, td { text-align:left; padding:10px 8px; border-bottom:1px solid #eee; vertical-align:top; }
+  th { background:#f0f4f8; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:.75rem; background:#e8eef5; }
+  .badge.nouveau { background:#fff3cd; }
+  .badge.traite { background:#d4edda; }
+  .stats { display:flex; gap:16px; flex-wrap:wrap; }
+  .stat { flex:1; min-width:120px; background:#fff; border-radius:12px; padding:16px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+  .stat strong { display:block; font-size:1.8rem; color:var(--bg); }
+  #loginBox { max-width:360px; margin:80px auto; }
+  .hidden { display:none !important; }
+  .err { color:var(--err); }
+  .ok { color:var(--ok); }
+  pre { white-space:pre-wrap; font-size:.85rem; background:#f8f9fa; padding:8px; border-radius:6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>SOMASIC — Back-office</h1>
+  <div>
+    <span id="storageBadge" class="badge"></span>
+    <button id="logoutBtn" class="hidden" style="margin-left:12px;background:#555">Déconnexion</button>
+  </div>
+</header>
+
+<main>
+  <div id="loginBox" class="card">
+    <h2>Connexion admin</h2>
+    <p style="color:#666;font-size:.9rem">Mot de passe défini dans <code>ADMIN_PASSWORD</code> (.env)</p>
+    <form id="loginForm">
+      <input type="password" id="password" placeholder="Mot de passe" required style="width:100%;margin-bottom:12px">
+      <button type="submit" style="width:100%">Se connecter</button>
+    </form>
+    <p id="loginErr" class="err"></p>
+  </div>
+
+  <div id="dashboard" class="hidden">
+    <div class="stats" id="stats"></div>
+
+    <div class="card">
+      <h2>Demandes de devis</h2>
+      <div id="devisTable"></div>
+    </div>
+
+    <div class="card">
+      <h2>Messages de contact</h2>
+      <div id="contactTable"></div>
+    </div>
+
+    <div class="card">
+      <h2>Derniers chats (50)</h2>
+      <div id="chatTable"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+const API = window.SOMASIC_API_BASE || '';
+let token = localStorage.getItem('somasic_admin_token') || '';
+
+async function api(path, opts = {}) {
+  const headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
+  if (token) headers.Authorization = 'Bearer ' + token;
+  const res = await fetch(API + path, { ...opts, headers });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || 'Erreur');
+  return data;
+}
+
+function showDashboard() {
+  document.getElementById('loginBox').classList.add('hidden');
+  document.getElementById('dashboard').classList.remove('hidden');
+  document.getElementById('logoutBtn').classList.remove('hidden');
+  loadStats();
+}
+
+function showLogin() {
+  document.getElementById('loginBox').classList.remove('hidden');
+  document.getElementById('dashboard').classList.add('hidden');
+  document.getElementById('logoutBtn').classList.add('hidden');
+}
+
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const password = document.getElementById('password').value;
+  try {
+    const data = await api('/api/admin/login', { method: 'POST', body: JSON.stringify({ password }) });
+    token = data.token;
+    localStorage.setItem('somasic_admin_token', token);
+    showDashboard();
+  } catch (err) {
+    document.getElementById('loginErr').textContent = err.message;
+  }
+});
+
+document.getElementById('logoutBtn').addEventListener('click', () => {
+  token = '';
+  localStorage.removeItem('somasic_admin_token');
+  showLogin();
+});
+
+function fmtDate(d) {
+  if (!d) return '—';
+  try { return new Date(d).toLocaleString('fr-FR'); } catch { return d; }
+}
+
+function renderTable(items, type) {
+  if (!items || !items.length) return '<p style="color:#888">Aucune entrée</p>';
+  const rows = items.map((it, i) => {
+    const id = it._id || it.receivedAt || i;
+    const status = it.status || 'nouveau';
+    if (type === 'devis') {
+      return `<tr>
+        <td>${fmtDate(it.receivedAt)}</td>
+        <td><strong>${esc(it.company)}</strong><br>${esc(it.name)}</td>
+        <td><a href="mailto:${esc(it.email)}">${esc(it.email)}</a><br>${esc(it.phone)}</td>
+        <td>${esc(it.domain || '—')}</td>
+        <td><pre>${esc(it.message || '')}</pre></td>
+        <td><span class="badge ${status}">${status}</span>
+          <select onchange="setStatus('devis','${id}',this.value)">
+            <option value="nouveau" ${status==='nouveau'?'selected':''}>nouveau</option>
+            <option value="en_cours" ${status==='en_cours'?'selected':''}>en cours</option>
+            <option value="traite" ${status==='traite'?'selected':''}>traité</option>
+          </select>
+        </td>
+      </tr>`;
+    }
+    if (type === 'contact') {
+      return `<tr>
+        <td>${fmtDate(it.receivedAt)}</td>
+        <td>${esc(it.name)}</td>
+        <td><a href="mailto:${esc(it.email)}">${esc(it.email)}</a></td>
+        <td>${esc(it.subject || '—')}</td>
+        <td><pre>${esc(it.message || '')}</pre></td>
+        <td><span class="badge ${status}">${status}</span></td>
+      </tr>`;
+    }
+    return `<tr>
+      <td>${fmtDate(it.receivedAt)}</td>
+      <td>${esc(it.lang)}</td>
+      <td><pre>${esc(it.message)}</pre></td>
+      <td><pre>${esc(it.reply || '')}</pre></td>
+      <td>${esc(it.source || '')}</td>
+    </tr>`;
+  }).join('');
+
+  if (type === 'devis') {
+    return `<table><thead><tr><th>Date</th><th>Société / Nom</th><th>Contact</th><th>Domaine</th><th>Message</th><th>Statut</th></tr></thead><tbody>${rows}</tbody></table>`;
+  }
+  if (type === 'contact') {
+    return `<table><thead><tr><th>Date</th><th>Nom</th><th>Email</th><th>Sujet</th><th>Message</th><th>Statut</th></tr></thead><tbody>${rows}</tbody></table>`;
+  }
+  return `<table><thead><tr><th>Date</th><th>Lang</th><th>Message</th><th>Réponse</th><th>Source</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function esc(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+async function setStatus(type, id, status) {
+  try {
+    await api('/api/admin/status', { method: 'PATCH', body: JSON.stringify({ type, id, status }) });
+    loadStats();
+  } catch (err) {
+    alert(err.message);
+  }
+}
+
+async function loadStats() {
+  try {
+    const data = await api('/api/admin/stats');
+    document.getElementById('storageBadge').textContent = 'Stockage: ' + data.storage;
+    document.getElementById('stats').innerHTML = `
+      <div class="stat"><strong>${data.counts.devis}</strong>Devis</div>
+      <div class="stat"><strong>${data.counts.contacts}</strong>Contacts</div>
+      <div class="stat"><strong>${data.counts.chats}</strong>Chats</div>
+    `;
+    document.getElementById('devisTable').innerHTML = renderTable(data.devis, 'devis');
+    document.getElementById('contactTable').innerHTML = renderTable(data.contacts, 'contact');
+    document.getElementById('chatTable').innerHTML = renderTable(data.chats, 'chat');
+  } catch (err) {
+    if (err.message.includes('autorisé') || err.message.includes('Token')) {
+      token = '';
+      localStorage.removeItem('somasic_admin_token');
+      showLogin();
+    } else {
+      alert(err.message);
+    }
+  }
+}
+
+if (token) showDashboard();
+else showLogin();
+</script>
+</body>
+</html>

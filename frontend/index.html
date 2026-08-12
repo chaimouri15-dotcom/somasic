@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOMASIC | Métrologie & Étalonnage Industriel — ISO 17025</title>
+<meta name="description" content="SOMASIC — laboratoire marocain accrédité ISO/CEI 17025, étalonnage et vérification d'instruments de mesure à Casablanca depuis 1998.">
+<meta name="theme-color" content="#0A5F7A">
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+<header class="site-header">
+  <nav class="nav">
+    <a href="#accueil" class="brand">
+      <img src="assets/img/logo-somasic.png" alt="SOMASIC" class="brand-logo">
+      
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services" data-i18n="nav.services">Services</a></li>
+      <li><a href="#secteurs" data-i18n="nav.secteurs">Secteurs</a></li>
+      <li><a href="#accreditation" data-i18n="nav.accreditation">Accréditation</a></li>
+      <li><a href="#temoignages" data-i18n="nav.testimonials">Témoignages</a></li>
+      <li><a href="#actualites" data-i18n="nav.actus">Actualités</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <div class="lang-switch" role="group" aria-label="Choix de la langue">
+        <button data-lang="fr" class="active">FR</button>
+        <button data-lang="ar">AR</button>
+        <button data-lang="en">EN</button>
+      </div>
+      <a href="#devis" class="btn btn-primary" data-i18n="nav.devis">Demander un devis</a>
+      <button class="burger" id="burgerBtn" aria-label="Menu" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="#10222E" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+<section class="hero" id="accueil">
+  <div class="container">
+    <div>
+      <span class="eyebrow" data-i18n="hero.eyebrow">Laboratoire accrédité ISO/CEI 17025 · COFRAC N° 2-1635</span>
+      <h1 data-i18n="hero.title">La précision qui <span class="accent">certifie</span> votre production</h1>
+      <p class="lead" data-i18n="hero.lead">Depuis 1998, SOMASIC étalonne, vérifie et trace vos instruments de mesure — température, pression, masse, dimensionnel, électricité — pour les industries marocaines et internationales.</p>
+      <div class="hero-cta">
+        <a href="#devis" class="btn btn-primary" data-i18n="hero.cta1">Obtenir un devis rapide</a>
+        <a href="#services" class="btn btn-ghost-light" data-i18n="hero.cta2">Découvrir nos services</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>1998</strong><span data-i18n="hero.stat1">Année de création</span></div>
+        <div><strong>30+</strong><span data-i18n="hero.stat2">Métrologues & techniciens</span></div>
+        <div><strong>8</strong><span data-i18n="hero.stat3">Domaines de mesure accrédités</span></div>
+        <div><strong>100+</strong><span data-i18n="hero.stat4">Pays reconnaissant nos certificats (ILAC-MRA)</span></div>
+      </div>
+    </div>
+
+   
+</section>
+
+<!-- =========================================================
+     BANDEAU ACCREDITATION
+========================================================= -->
+<div class="accred-strip">
+  <div class="container">
+    <div class="accred-item"><span class="dot"></span><strong data-i18n="strip.item1t">ISO/CEI 17025</strong>&nbsp;<span data-i18n="strip.item1">Accréditation COFRAC n° 2-1635</span></div>
+    <div class="accred-item"><span class="dot"></span><strong data-i18n="strip.item2t">Traçabilité</strong>&nbsp;<span data-i18n="strip.item2">Raccordement aux étalons internationaux</span></div>
+    <div class="accred-item"><span class="dot"></span><strong data-i18n="strip.item3t">ILAC-MRA</strong>&nbsp;<span data-i18n="strip.item3">Certificats reconnus dans plus de 100 pays</span></div>
+    <div class="accred-item"><span class="dot"></span><strong data-i18n="strip.item4t">Depuis 1998</strong>&nbsp;<span data-i18n="strip.item4">Casablanca, Maroc</span></div>
+  </div>
+</div>
+
+<!-- =========================================================
+     SERVICES
+========================================================= -->
+<section id="services">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="services.eyebrow">Ce que nous faisons</span>
+      <h2 data-i18n="services.title">Étalonnage et vérification, dans 8 domaines de mesure</h2>
+      <p data-i18n="services.lead">Nos laboratoires sont équipés d'étalons de référence raccordés aux organismes internationaux, avec une alimentation sécurisée pour garantir la stabilité des mesures les plus sensibles.</p>
+    </div>
+
+    <div class="grid grid-4">
+      <div class="card">
+        <span class="tag" data-i18n="svc.temp.tag">Domaine 01</span>
+        <h3 data-i18n="svc.temp.title">Température</h3>
+        <p data-i18n="svc.temp.desc">Thermomètres, chaînes de température, indicateurs, enregistreurs, sondes et thermocouples.</p>
+        <span class="range">-80°C → 600°C</span>
+      </div>
+      <div class="card">
+        <span class="tag" data-i18n="svc.press.tag">Domaine 02</span>
+        <h3 data-i18n="svc.press.title">Pression & vide</h3>
+        <p data-i18n="svc.press.desc">Manomètres, chaînes de pression relative gaz et liquide, capteurs et transmetteurs.</p>
+        <span class="range" data-i18n="svc.press.range">Gaz & liquide</span>
+      </div>
+      <div class="card">
+        <span class="tag" data-i18n="svc.mass.tag">Domaine 03</span>
+        <h3 data-i18n="svc.mass.title">Masse & pesage</h3>
+        <p data-i18n="svc.mass.desc">Balances, bascules électroniques et mécaniques, masses étalons.</p>
+        <span class="range" data-i18n="svc.mass.range">Précision & justesse</span>
+      </div>
+      <div class="card">
+        <span class="tag" data-i18n="svc.dim.tag">Domaine 04</span>
+        <h3 data-i18n="svc.dim.title">Dimensionnel</h3>
+        <p data-i18n="svc.dim.desc">Pieds à coulisse, micromètres, comparateurs, jauges et gabarits.</p>
+        <span class="range">3.0 µm+</span>
+      </div>
+      <div class="card">
+        <span class="tag" data-i18n="svc.elec.tag">Domaine 05</span>
+        <h3 data-i18n="svc.elec.title">Électricité</h3>
+        <p data-i18n="svc.elec.desc">Multimètres, pinces ampèremétriques, sources et instruments électriques.</p>
+        <span class="range" data-i18n="svc.elec.range">Courant, tension, résistance</span>
+      </div>
+      <div class="card">
+        <span class="tag" data-i18n="svc.vol.tag">Domaine 06</span>
+        <h3 data-i18n="svc.vol.title">Volume & débit</h3>
+        <p data-i18n="svc.vol.desc">Débitmètres, doseurs, indicateurs de niveau et instruments volumétriques.</p>
+        <span class="range" data-i18n="svc.vol.range">Process industriel</span>
+      </div>
+      <div class="card">
+        <span class="tag" data-i18n="svc.hum.tag">Domaine 07</span>
+        <h3 data-i18n="svc.hum.title">Humidité & densité</h3>
+        <p data-i18n="svc.hum.desc">Hygromètres, densimètres et instruments de contrôle de viscosité.</p>
+        <span class="range" data-i18n="svc.hum.range">660 → 1600 kg/m³</span>
+      </div>
+      <div class="card">
+        <span class="tag" data-i18n="svc.park.tag">Service</span>
+        <h3 data-i18n="svc.park.title">Gestion de parc</h3>
+        <p data-i18n="svc.park.desc">Optimisation, suivi et planification de votre parc d'instruments de mesure.</p>
+        <span class="range" data-i18n="svc.park.range">Suivi informatisé</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     PROCESSUS
+========================================================= -->
+<section class="tight process" style="background:var(--bg-alt)">
+  <div class="container">
+    <div class="section-head center" style="margin-left:auto;margin-right:auto;">
+      <span class="eyebrow" data-i18n="process.eyebrow">Comment ça marche</span>
+      <h2 data-i18n="process.title">De la réception à votre certificat, en 4 étapes</h2>
+    </div>
+    <div class="process-list">
+      <div class="process-step">
+        <div class="num"></div>
+        <h3 data-i18n="process.s1.title">Réception & devis</h3>
+        <p data-i18n="process.s1.desc">Vous nous confiez vos instruments ou nous intervenons sur site.</p>
+      </div>
+      <div class="process-step">
+        <div class="num"></div>
+        <h3 data-i18n="process.s2.title">Étalonnage</h3>
+        <p data-i18n="process.s2.desc">Comparaison avec nos étalons de référence, dans des conditions maîtrisées.</p>
+      </div>
+      <div class="process-step">
+        <div class="num"></div>
+        <h3 data-i18n="process.s3.title">Analyse & certificat</h3>
+        <p data-i18n="process.s3.desc">Résultats exploités, incertitudes calculées, certificat COFRAC émis.</p>
+      </div>
+      <div class="process-step">
+        <div class="num"></div>
+        <h3 data-i18n="process.s4.title">Livraison & suivi</h3>
+        <p data-i18n="process.s4.desc">Restitution de vos instruments et rappel automatique de la prochaine échéance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     SECTEURS
+========================================================= -->
+<section id="secteurs">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="sectors.eyebrow">Qui nous faisons confiance</span>
+      <h2 data-i18n="sectors.title">Des secteurs qui exigent la précision</h2>
+    </div>
+    <div>
+      <span class="sector-chip" data-i18n="sectors.1">🏭 Industrie manufacturière</span>
+      <span class="sector-chip" data-i18n="sectors.2">✈️ Aéronautique</span>
+      <span class="sector-chip" data-i18n="sectors.3">🚗 Automobile</span>
+      <span class="sector-chip" data-i18n="sectors.4">💊 Pharmaceutique</span>
+      <span class="sector-chip" data-i18n="sectors.5">🌾 Agroalimentaire</span>
+      <span class="sector-chip" data-i18n="sectors.6">🏗️ BTP</span>
+      <span class="sector-chip" data-i18n="sectors.7">🛢️ Pétrole & chimie</span>
+      <span class="sector-chip" data-i18n="sectors.8">⚡ Énergie</span>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     ACCREDITATION / POURQUOI SOMASIC
+========================================================= -->
+<section id="accreditation" style="background:var(--brand-dark-bg); color:#fff;">
+  <div class="container split">
+    <div>
+      <span class="eyebrow" data-i18n="why.eyebrow">Pourquoi SOMASIC</span>
+      <h2 style="color:#fff" data-i18n="why.title">L'accréditation ISO/CEI 17025 n'est pas un label, c'est une preuve</h2>
+      <p style="color:#B9C9D3" data-i18n="why.lead">Elle démontre la capacité de notre laboratoire à produire des résultats d'étalonnage justes, fiables et traçables — reconnus par vos clients, vos auditeurs et vos donneurs d'ordre internationaux.</p>
+    </div>
+    <div class="grid" style="gap:18px;">
+      <div class="card" style="background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.15);">
+        <h3 style="color:#fff" data-i18n="why.c1.title">Métrologues qualifiés</h3>
+        <p style="color:#9FB4C0" data-i18n="why.c1.desc">Seuls habilités à réaliser les opérations d'étalonnage, de caractérisation ou de vérification, avec formation continue.</p>
+      </div>
+      <div class="card" style="background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.15);">
+        <h3 style="color:#fff" data-i18n="why.c2.title">Suivi informatisé</h3>
+        <p style="color:#9FB4C0" data-i18n="why.c2.desc">Information permanente et transparente, du premier contrat commercial jusqu'à la livraison des certificats.</p>
+      </div>
+      <div class="card" style="background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.15);">
+        <h3 style="color:#fff" data-i18n="why.c3.title">Étalons raccordés</h3>
+        <p style="color:#9FB4C0" data-i18n="why.c3.desc">Traçabilité complète aux étalons internationaux, avec alimentation sécurisée et permanente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================================
+     TEMOIGNAGES CLIENTS
+========================================================= -->
+<section id="temoignages" style="background:#F7F9FB;">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="testimonials.eyebrow">Ils nous font confiance</span>
+      <h2 data-i18n="testimonials.title">Ce que disent nos clients industriels</h2>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;">
+      <div class="card">
+        <p data-i18n="testimonials.t1">"SOMASIC assure l'étalonnage de notre parc de balances et de chaînes de température depuis plusieurs années. Les certificats sont clairs, les délais tenus, et le suivi impeccable."</p>
+        <strong data-i18n="testimonials.a1">— Responsable Qualité, industrie pharmaceutique (Casablanca)</strong>
+      </div>
+      <div class="card">
+        <p data-i18n="testimonials.t2">"Accréditation COFRAC reconnue par nos auditeurs internationaux. Un partenaire fiable pour nos instruments de pression et de force."</p>
+        <strong data-i18n="testimonials.a2">— Métrologue, équipementier automobile</strong>
+      </div>
+      <div class="card">
+        <p data-i18n="testimonials.t3">"Interventions sur site et en laboratoire. L'équipe comprend les contraintes de production et s'adapte. Nous recommandons SOMASIC."</p>
+        <strong data-i18n="testimonials.a3">— Directeur technique, agroalimentaire</strong>
+      </div>
+    </div>
+    <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;opacity:.85;">
+      <span class="sector-chip">ISO/CEI 17025</span>
+      <span class="sector-chip">COFRAC 2-1635</span>
+      <span class="sector-chip">ILAC-MRA</span>
+      <span class="sector-chip">Depuis 1998</span>
+      <span class="sector-chip">Casablanca</span>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     ACTUALITES / BLOG
+========================================================= -->
+<section id="actualites">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="news.eyebrow">Actualités</span>
+      <h2 data-i18n="news.title">Ressources & actualités métrologie</h2>
+    </div>
+    <div class="grid grid-3">
+      <div class="card post-card">
+        <span class="date">15.03.2026</span>
+        <h3 data-i18n="news.p1.title">Comprendre l'incertitude de mesure</h3>
+        <p data-i18n="news.p1.desc">Pourquoi chaque certificat d'étalonnage doit indiquer une incertitude, et comment la lire.</p>
+      </div>
+      <div class="card post-card">
+        <span class="date">02.02.2026</span>
+        <h3 data-i18n="news.p2.title">Périodicité d'étalonnage : comment la définir</h3>
+        <p data-i18n="news.p2.desc">Nos recommandations pour bâtir un plan de vérification adapté à votre parc d'instruments.</p>
+      </div>
+      <div class="card post-card">
+        <span class="date">18.01.2026</span>
+        <h3 data-i18n="news.p3.title">ISO/CEI 17025 : ce qui change pour vos audits</h3>
+        <p data-i18n="news.p3.desc">Ce que les auditeurs qualité vérifient concrètement sur vos certificats d'étalonnage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     DEVIS RAPIDE
+========================================================= -->
+<section id="devis" style="background:var(--bg-alt)">
+  <div class="container split">
+    <div>
+      <span class="eyebrow" data-i18n="quote.eyebrow">Devis en 2 minutes</span>
+      <h2 data-i18n="quote.title">Demandez votre devis d'étalonnage</h2>
+      <p data-i18n="quote.lead">Indiquez vos instruments et vos besoins : notre équipe commerciale vous répond sous 24h ouvrées avec une proposition adaptée.</p>
+      <ul class="contact-info-list" style="margin-top:24px;">
+        <li class="contact-info-item"><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A5F7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6a1 1 0 0 1 1 1v1H8V3a1 1 0 0 1 1-1Z"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/><path d="M9 12h6M9 16h6"/></svg></span><div><strong data-i18n="quote.b1t">Sans engagement</strong><p data-i18n="quote.b1" style="margin:0">Devis gratuit et personnalisé</p></div></li>
+        <li class="contact-info-item"><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A5F7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span><div><strong data-i18n="quote.b2t">Réponse rapide</strong><p data-i18n="quote.b2" style="margin:0">Sous 24h ouvrées</p></div></li>
+        <li class="contact-info-item"><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A5F7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h13v10H1z"/><path d="M14 8h4l3 3v2h-7z"/><circle cx="5.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg></span><div><strong data-i18n="quote.b3t">Sur site ou en laboratoire</strong><p data-i18n="quote.b3" style="margin:0">Selon vos contraintes de production</p></div></li>
+      </ul>
+    </div>
+
+    <form class="form-card" id="quoteForm">
+      <div class="field-row">
+        <div class="field">
+          <label for="qName" data-i18n="form.name">Nom complet</label>
+          <input type="text" id="qName" name="name" required>
+        </div>
+        <div class="field">
+          <label for="qCompany" data-i18n="form.company">Société</label>
+          <input type="text" id="qCompany" name="company" required>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="qEmail" data-i18n="form.email">Email</label>
+          <input type="email" id="qEmail" name="email" required>
+        </div>
+        <div class="field">
+          <label for="qPhone" data-i18n="form.phone">Téléphone</label>
+          <input type="tel" id="qPhone" name="phone" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="qDomain" data-i18n="form.domain">Domaine de mesure</label>
+        <select id="qDomain" name="domain">
+          <option data-i18n="svc.temp.title">Température</option>
+          <option data-i18n="svc.press.title">Pression & vide</option>
+          <option data-i18n="svc.mass.title">Masse & pesage</option>
+          <option data-i18n="svc.dim.title">Dimensionnel</option>
+          <option data-i18n="svc.elec.title">Électricité</option>
+          <option data-i18n="svc.vol.title">Volume & débit</option>
+          <option data-i18n="svc.hum.title">Humidité & densité</option>
+          <option data-i18n="quote.other">Autre / parc complet</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="qMsg" data-i18n="form.msg">Votre besoin</label>
+        <textarea id="qMsg" name="message" rows="4" placeholder="Ex : 12 manomètres, étalonnage annuel, intervention sur site à Agadir"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%" data-i18n="form.submit">Envoyer ma demande</button>
+      <p class="form-note" style="margin-top:12px" data-i18n="form.privacy">Vos données servent uniquement à traiter votre demande de devis.</p>
+      <div class="form-status" id="quoteStatus"></div>
+    </form>
+  </div>
+</section>
+
+<!-- =========================================================
+     CONTACT
+========================================================= -->
+<section id="contact">
+  <div class="container split">
+    <div>
+      <span class="eyebrow" data-i18n="contact.eyebrow">Nous contacter</span>
+      <h2 data-i18n="contact.title">Parlons de votre parc d'instruments</h2>
+      <ul class="contact-info-list">
+        <li class="contact-info-item"><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A5F7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><div><strong data-i18n="contact.addr">Adresse</strong><p style="margin:0">Local 2ème étage — N°23 Lotissement Mauritania, Q. Industriel Sidi Bernoussi, Casablanca</p></div></li>
+        <li class="contact-info-item"><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A5F7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 2 .7 3a2 2 0 0 1-.4 2.1L8 10.3a16 16 0 0 0 6 6l1.5-1.5a2 2 0 0 1 2-.4c1 .3 2 .5 3 .7a2 2 0 0 1 1.7 2Z"/></svg></span><div><strong data-i18n="contact.phone">Téléphone</strong><p style="margin:0">+212 5 22 35 80 09 / 10</p></div></li>
+        <li class="contact-info-item"><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A5F7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span><div><strong data-i18n="contact.email">Email</strong><p style="margin:0">qualite@somasic.com</p></div></li>
+        <li class="contact-info-item"><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A5F7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></span><div><strong data-i18n="contact.hours">Horaires</strong><p style="margin:0" data-i18n="contact.hoursval">Lun – Ven, 8h30 – 17h30</p></div></li>
+      </ul>
+      <div class="social-row">
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+      </div>
+    </div>
+
+    <form class="form-card" id="contactForm">
+      <div class="field">
+        <label for="cName" data-i18n="form.name">Nom complet</label>
+        <input type="text" id="cName" name="name" required>
+      </div>
+      <div class="field">
+        <label for="cEmail" data-i18n="form.email">Email</label>
+        <input type="email" id="cEmail" name="email" required>
+      </div>
+      <div class="field">
+        <label for="cSubject" data-i18n="form.subject">Sujet</label>
+        <input type="text" id="cSubject" name="subject">
+      </div>
+      <div class="field">
+        <label for="cMsg" data-i18n="form.msg">Message</label>
+        <textarea id="cMsg" name="message" rows="4" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%" data-i18n="form.send">Envoyer le message</button>
+      <div class="form-status" id="contactStatus"></div>
+    </form>
+  </div>
+</section>
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="color:#fff; margin-bottom:12px;">SOMASIC</div>
+        <p style="color:#9FB4C0" data-i18n="footer.about">Laboratoire marocain d'étalonnage et de métrologie, accrédité ISO/CEI 17025 depuis 1998.</p>
+      </div>
+      <div>
+        <h4 data-i18n="footer.h1">Navigation</h4>
+        <a href="#services" data-i18n="nav.services">Services</a>
+        <a href="#secteurs" data-i18n="nav.secteurs">Secteurs</a>
+        <a href="#accreditation" data-i18n="nav.accreditation">Accréditation</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </div>
+      <div>
+        <h4 data-i18n="footer.h2">Domaines</h4>
+        <a href="#services" data-i18n="svc.temp.title">Température</a>
+        <a href="#services" data-i18n="svc.press.title">Pression & vide</a>
+        <a href="#services" data-i18n="svc.mass.title">Masse & pesage</a>
+        <a href="#services" data-i18n="svc.dim.title">Dimensionnel</a>
+      </div>
+      <div>
+        <h4 data-i18n="footer.h3">Contact</h4>
+        <a href="mailto:qualite@somasic.com">qualite@somasic.com</a>
+        <a href="tel:+212522358009">+212 5 22 35 80 09</a>
+        <a data-i18n="contact.addr2">Casablanca, Maroc</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n="footer.rights">© 2026 SOMASIC — Société Marocaine de Services Industriels et de Calibration.</span>
+      <span data-i18n="footer.made">Démo marketing — site & assistant multilingue</span>
+    </div>
+  </div>
+</footer>
+
+<!-- =========================================================
+     CHATBOT WIDGET
+========================================================= -->
+<button id="chat-launcher" aria-label="Ouvrir l'assistant SOMASIC">
+  <span class="dot-badge"></span>
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 4h16v11H8l-4 4V4z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></svg>
+</button>
+
+<div id="chat-window" role="dialog" aria-label="Assistant SOMASIC">
+  <div class="chat-head">
+    <div class="who">
+      <div class="avatar">SM</div>
+      <div>
+        <div style="font-weight:600">Assistant SOMASIC</div>
+        <div style="font-size:.7rem;color:#9FB4C0" data-i18n="chat.online">En ligne · répond en FR / AR / EN</div>
+      </div>
+    </div>
+    <button id="chatClose" aria-label="Fermer">✕</button>
+  </div>
+  <div class="chat-lang">
+    <button data-clang="fr" class="active">Français</button>
+    <button data-clang="ar">العربية</button>
+    <button data-clang="en">English</button>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-typing" id="chatTyping" style="display:none;"></div>
+  <div class="quick-replies" id="chatQuick"></div>
+  <form class="chat-input" id="chatForm">
+    <input type="text" id="chatInput" placeholder="Écrivez votre message…" autocomplete="off">
+    <button type="submit" aria-label="Envoyer">➤</button>
+  </form>
+</div>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/chatbot.js"></script>
+</body>
+</html>
